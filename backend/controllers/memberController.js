@@ -1,6 +1,5 @@
 const { Member } = require('../models');
-const fs = require('fs');
-const path = require('path');
+const { deleteLocalUpload } = require('../utils/fileHelper');
 
 const formatMember = (m) => {
   if (!m) return null;
@@ -87,12 +86,7 @@ const updateMember = async (req, res) => {
 
     let photoUrl = member.photoUrl;
     if (req.file) {
-      if (member.photoUrl && member.photoUrl !== '/uploads/default-avatar.png') {
-        const oldPath = path.join(__dirname, '..', member.photoUrl);
-        if (fs.existsSync(oldPath)) {
-          fs.unlinkSync(oldPath);
-        }
-      }
+      deleteLocalUpload(member.photoUrl);
       photoUrl = `/uploads/${req.file.filename}`;
     }
 
@@ -121,12 +115,7 @@ const deleteMember = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Member not found' });
     }
 
-    if (member.photoUrl && member.photoUrl !== '/uploads/default-avatar.png') {
-      const filePath = path.join(__dirname, '..', member.photoUrl);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
-    }
+    deleteLocalUpload(member.photoUrl);
 
     await member.destroy();
     res.status(200).json({ success: true, message: 'Member deleted successfully' });

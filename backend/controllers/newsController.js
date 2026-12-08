@@ -1,6 +1,5 @@
 const { News } = require('../models');
-const fs = require('fs');
-const path = require('path');
+const { deleteLocalUpload } = require('../utils/fileHelper');
 
 const formatNews = (item) => {
   if (!item) return null;
@@ -83,12 +82,7 @@ const updateNews = async (req, res) => {
 
     let imageUrl = news.imageUrl;
     if (req.file) {
-      if (news.imageUrl && news.imageUrl.startsWith('/uploads/')) {
-        const oldPath = path.join(__dirname, '..', news.imageUrl);
-        if (fs.existsSync(oldPath)) {
-          fs.unlinkSync(oldPath);
-        }
-      }
+      deleteLocalUpload(news.imageUrl);
       imageUrl = `/uploads/${req.file.filename}`;
     }
 
@@ -115,12 +109,7 @@ const deleteNews = async (req, res) => {
       return res.status(404).json({ success: false, message: 'News article not found' });
     }
 
-    if (news.imageUrl && news.imageUrl.startsWith('/uploads/')) {
-      const filePath = path.join(__dirname, '..', news.imageUrl);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
-    }
+    deleteLocalUpload(news.imageUrl);
 
     await news.destroy();
     res.status(200).json({ success: true, message: 'News article deleted successfully' });

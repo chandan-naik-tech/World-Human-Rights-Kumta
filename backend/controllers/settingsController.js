@@ -1,6 +1,5 @@
 const { Settings } = require('../models');
-const fs = require('fs');
-const path = require('path');
+const { deleteLocalUpload } = require('../utils/fileHelper');
 
 // Helper to format settings output to match legacy Mongoose deep nesting
 const formatSettings = (settings) => {
@@ -113,47 +112,25 @@ const updateSettings = async (req, res) => {
       // Banners
       if (req.files.heroBanners && req.files.heroBanners.length > 0) {
         // Delete old non-default banners
-        settings.heroBanners.forEach(banner => {
-          if (banner && !banner.includes('default-banner')) {
-            const oldPath = path.join(__dirname, '..', banner);
-            if (fs.existsSync(oldPath)) {
-              fs.unlinkSync(oldPath);
-            }
-          }
-        });
+        settings.heroBanners.forEach(banner => deleteLocalUpload(banner));
         updatedBanners = req.files.heroBanners.map(file => `/uploads/${file.filename}`);
       }
 
       // President Photo
       if (req.files.presidentPhoto && req.files.presidentPhoto.length > 0) {
-        if (settings.presidentPhotoUrl && !settings.presidentPhotoUrl.includes('default-avatar')) {
-          const oldPath = path.join(__dirname, '..', settings.presidentPhotoUrl);
-          if (fs.existsSync(oldPath)) {
-            fs.unlinkSync(oldPath);
-          }
-        }
+        deleteLocalUpload(settings.presidentPhotoUrl);
         presidentPhoto = `/uploads/${req.files.presidentPhoto[0].filename}`;
       }
 
       // Director Photo
       if (req.files.directorPhoto && req.files.directorPhoto.length > 0) {
-        if (settings.directorPhotoUrl && !settings.directorPhotoUrl.includes('default-avatar')) {
-          const oldPath = path.join(__dirname, '..', settings.directorPhotoUrl);
-          if (fs.existsSync(oldPath)) {
-            fs.unlinkSync(oldPath);
-          }
-        }
+        deleteLocalUpload(settings.directorPhotoUrl);
         directorPhoto = `/uploads/${req.files.directorPhoto[0].filename}`;
       }
 
       // Developer Photo
       if (req.files.developerPhoto && req.files.developerPhoto.length > 0) {
-        if (settings.developerPhotoUrl && !settings.developerPhotoUrl.includes('default-avatar')) {
-          const oldPath = path.join(__dirname, '..', settings.developerPhotoUrl);
-          if (fs.existsSync(oldPath)) {
-            fs.unlinkSync(oldPath);
-          }
-        }
+        deleteLocalUpload(settings.developerPhotoUrl);
         developerPhoto = `/uploads/${req.files.developerPhoto[0].filename}`;
       }
     }

@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "buildCommand": "node -e \"const fs=require('fs'); fs.mkdirSync('public',{recursive:true}); fs.cpSync('uploads','public/uploads',{recursive:true});\"",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "excludeFiles": "{uploads/**,public/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ]
+}

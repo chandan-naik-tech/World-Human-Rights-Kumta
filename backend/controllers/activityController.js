@@ -1,6 +1,5 @@
 const { Activity } = require('../models');
-const fs = require('fs');
-const path = require('path');
+const { deleteLocalUpload } = require('../utils/fileHelper');
 
 const formatActivity = (item) => {
   if (!item) return null;
@@ -93,12 +92,7 @@ const updateActivity = async (req, res) => {
 
     let imageUrl = activity.imageUrl;
     if (req.file) {
-      if (activity.imageUrl && activity.imageUrl.startsWith('/uploads/')) {
-        const oldPath = path.join(__dirname, '..', activity.imageUrl);
-        if (fs.existsSync(oldPath)) {
-          fs.unlinkSync(oldPath);
-        }
-      }
+      deleteLocalUpload(activity.imageUrl);
       imageUrl = `/uploads/${req.file.filename}`;
     }
 
@@ -126,12 +120,7 @@ const deleteActivity = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Activity not found' });
     }
 
-    if (activity.imageUrl && activity.imageUrl.startsWith('/uploads/')) {
-      const filePath = path.join(__dirname, '..', activity.imageUrl);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
-    }
+    deleteLocalUpload(activity.imageUrl);
 
     await activity.destroy();
     res.status(200).json({ success: true, message: 'Activity deleted successfully' });

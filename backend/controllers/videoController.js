@@ -1,6 +1,5 @@
 const { Video } = require('../models');
-const fs = require('fs');
-const path = require('path');
+const { deleteLocalUpload } = require('../utils/fileHelper');
 
 const formatVideo = (item) => {
   if (!item) return null;
@@ -72,11 +71,8 @@ const deleteVideo = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Video not found' });
     }
 
-    if (video.type === 'upload' && video.url.startsWith('/uploads/')) {
-      const filePath = path.join(__dirname, '..', video.url);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
+    if (video.type === 'upload') {
+      deleteLocalUpload(video.url);
     }
 
     await video.destroy();

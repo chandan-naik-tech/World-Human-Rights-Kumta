@@ -2,8 +2,11 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-// Ensure upload directory exists
-const uploadDir = path.join(__dirname, '../uploads');
+// On Vercel serverless, only /tmp is writable; locally store in backend/uploads
+const uploadDir = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, '../uploads');
+
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
@@ -11,6 +14,9 @@ if (!fs.existsSync(uploadDir)) {
 // Set storage engine
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
+    if (!fs.existsSync(uploadDir)) {
+      fs.mkdirSync(uploadDir, { recursive: true });
+    }
     cb(null, uploadDir);
   },
   filename: function (req, file, cb) {
@@ -21,9 +27,10 @@ const storage = multer.diskStorage({
 const fileFilter = (req, file, cb) => {
   const filetypes = /jpeg|jpg|png|webp|avif|heic|heif|gif|mp4|mkv|webm/i;
   const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
-  const mimetype = filetypes.test(file.mimetype.toLowerCase()) || 
-                   file.mimetype.toLowerCase().startsWith('image/') || 
-                   file.mimetype.toLowerCase().startsWith('video/');
+  const mimetype =
+    filetypes.test(file.mimetype.toLowerCase()) ||
+    file.mimetype.toLowerCase().startsWith('image/') ||
+    file.mimetype.toLowerCase().startsWith('video/');
 
   console.log('--- FILE UPLOAD VALIDATION ---');
   console.log('Original Name:', file.originalname);
@@ -44,5 +51,7 @@ const upload = multer({
   limits: { fileSize: 50 * 1024 * 1024 }, // 50MB limit (for video uploads)
   fileFilter: fileFilter
 });
+
+upload.uploadDir = uploadDir;
 
 module.exports = upload;

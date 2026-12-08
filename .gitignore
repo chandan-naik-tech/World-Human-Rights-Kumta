@@ -13,6 +13,7 @@ dist/
 **/dist/
 build/
 **/build/
+backend/public/
 
 # Logs
 *.log

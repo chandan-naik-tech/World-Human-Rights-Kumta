@@ -1,6 +1,5 @@
 const { Gallery } = require('../models');
-const fs = require('fs');
-const path = require('path');
+const { deleteLocalUpload } = require('../utils/fileHelper');
 
 const formatGallery = (item) => {
   if (!item) return null;
@@ -77,12 +76,7 @@ const deleteGalleryItem = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Gallery item not found' });
     }
 
-    if (item.imageUrl) {
-      const filePath = path.join(__dirname, '..', item.imageUrl);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
-    }
+    deleteLocalUpload(item.imageUrl);
 
     await item.destroy();
     res.status(200).json({ success: true, message: 'Gallery item deleted successfully' });

@@ -1,6 +1,5 @@
 const { Leader } = require('../models');
-const fs = require('fs');
-const path = require('path');
+const { deleteLocalUpload } = require('../utils/fileHelper');
 
 // Helper to format SQLite Leader model to match Mongoose schema
 const formatLeader = (l) => {
@@ -96,12 +95,7 @@ const updateLeader = async (req, res) => {
 
     let photoUrl = leader.photoUrl;
     if (req.file) {
-      if (leader.photoUrl && leader.photoUrl !== '/uploads/default-avatar.png') {
-        const oldPath = path.join(__dirname, '..', leader.photoUrl);
-        if (fs.existsSync(oldPath)) {
-          fs.unlinkSync(oldPath);
-        }
-      }
+      deleteLocalUpload(leader.photoUrl);
       photoUrl = `/uploads/${req.file.filename}`;
     }
 
@@ -133,12 +127,7 @@ const deleteLeader = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Leader not found' });
     }
 
-    if (leader.photoUrl && leader.photoUrl !== '/uploads/default-avatar.png') {
-      const filePath = path.join(__dirname, '..', leader.photoUrl);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
-    }
+    deleteLocalUpload(leader.photoUrl);
 
     await leader.destroy();
     res.status(200).json({ success: true, message: 'Leader deleted successfully' });
