@@ -5,7 +5,7 @@ echo   WORLD HUMAN RIGHTS (WHR RK FOUNDATIONS KUMTA)
 echo              Local Dev App Launcher
 echo ===================================================
 echo.
-echo Starting Backend Server (MongoDB connection, Port 5000)...
+echo Starting Backend Server (Neon PostgreSQL connection, Port 5000)...
 start "WHR Backend Server" cmd /k "cd backend && npm run dev"
 
 echo.

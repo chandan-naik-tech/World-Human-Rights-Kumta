@@ -3,11 +3,11 @@ const { sequelize } = require('../config/db');
 
 const Settings = sequelize.define('Settings', {
   heroTitle: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     defaultValue: 'WORLD HUMAN RIGHTS'
   },
   heroSubtitle: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     defaultValue: 'WHR RK FOUNDATIONS KUMTA, U.K. - Official Human Rights and Social Service Organization'
   },
   heroBanners: {
@@ -81,7 +81,7 @@ const Settings = sequelize.define('Settings', {
   },
   // Flattened Contact Details
   address: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     defaultValue: 'WHR RK Foundations Office, Kumta, Uttara Kannada, Karnataka, India - 581343'
   },
   phone1: {

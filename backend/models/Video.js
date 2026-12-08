@@ -3,7 +3,7 @@ const { sequelize } = require('../config/db');
 
 const Video = sequelize.define('Video', {
   title: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     allowNull: false
   },
   description: {
@@ -18,7 +18,7 @@ const Video = sequelize.define('Video', {
     }
   },
   url: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     allowNull: false
   }
 });

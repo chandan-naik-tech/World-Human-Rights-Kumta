@@ -3,7 +3,7 @@ const { sequelize } = require('../config/db');
 
 const Gallery = sequelize.define('Gallery', {
   title: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     defaultValue: ''
   },
   description: {
@@ -11,7 +11,7 @@ const Gallery = sequelize.define('Gallery', {
     defaultValue: ''
   },
   imageUrl: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     allowNull: false
   },
   category: {

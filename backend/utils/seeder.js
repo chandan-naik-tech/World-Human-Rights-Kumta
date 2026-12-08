@@ -1,7 +1,6 @@
 const { sequelize } = require('../config/db');
 const dotenv = require('dotenv');
 const path = require('path');
-const fs = require('fs');
 
 // Load models
 const { Admin, Leader, Member, Gallery, Video, Activity, News, Settings } = require('../models');
@@ -161,17 +160,7 @@ const seedDB = async () => {
   try {
     // Authenticate first
     await sequelize.authenticate();
-    console.log('Seeder authenticated with SQLite database.');
-
-    // 1. Backup old database if exists before clearing
-    const dbPath = path.join(__dirname, '../database/whr_database.sqlite');
-    if (fs.existsSync(dbPath)) {
-      const backupPath = `${dbPath}.bak-${Date.now()}`;
-      fs.copyFileSync(dbPath, backupPath);
-      console.log(`\n--- DATABASE BACKED UP SUCCESSFULLY ---`);
-      console.log(`Location: ${backupPath}`);
-      console.log(`----------------------------------------\n`);
-    }
+    console.log('Seeder authenticated with Neon PostgreSQL database.');
 
     // Clear database and create tables via force sync
     console.log('Re-syncing database tables (dropping old ones if any)...');
@@ -219,7 +208,7 @@ const seedDB = async () => {
     console.log('Seeding News articles...');
     await News.bulkCreate(newsData);
 
-    console.log('SQLite Database Seeding Completed Successfully!');
+    console.log('Neon PostgreSQL Database Seeding Completed Successfully!');
     process.exit(0);
   } catch (error) {
     console.error(`Seeding error: ${error.message}`);

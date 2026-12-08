@@ -3,7 +3,7 @@ const { sequelize } = require('../config/db');
 
 const News = sequelize.define('News', {
   title: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     allowNull: false
   },
   content: {
@@ -11,7 +11,7 @@ const News = sequelize.define('News', {
     allowNull: false
   },
   imageUrl: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     defaultValue: ''
   },
   date: {

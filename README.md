@@ -9,7 +9,7 @@ Featuring a premium NGO layout with blue, white, gold, and dark navy color palet
 ## Technical Stack
 - **Frontend**: React.js (Vite), Tailwind CSS, React Router, Framer Motion, Axios, Lucide Icons.
 - **Backend**: Node.js, Express.js.
-- **Database**: MongoDB (via Mongoose).
+- **Database**: Neon PostgreSQL (via Sequelize ORM).
 - **Security**: JWT Authentication, bcrypt password hashing, CORS, Helmet headers protection, API rate limiting.
 - **File Uploads**: Multer local disk engine.
 
@@ -22,7 +22,7 @@ WHR/
 │   ├── config/          # DB connection configuration
 │   ├── controllers/     # API request handler functions
 │   ├── middleware/      # Auth (JWT) & file upload (Multer) middleware
-│   ├── models/          # Mongoose Schemas (Admin, Leader, Member, News, etc.)
+│   ├── models/          # Sequelize Models (Admin, Leader, Member, News, etc.)
 │   ├── routes/          # Express API route bindings
 │   ├── uploads/         # Static photo and video files storage
 │   ├── utils/           # Database seeder utility
@@ -53,7 +53,7 @@ WHR/
 
 ### Prerequisites
 - Node.js installed (v18+ recommended)
-- MongoDB service running locally (`mongodb://localhost:27017`) or a remote MongoDB Atlas connection string.
+- A Neon PostgreSQL database project and connection string (`DATABASE_URL`).
 
 ### 1. Setup Backend
 1. Open a terminal and navigate to the backend folder:
@@ -64,13 +64,17 @@ WHR/
    ```bash
    npm install
    ```
-3. Configure environment variables. A default `.env` file has been created. If needed, customize `MONGO_URI` or `ADMIN_PASSWORD` in `backend/.env`.
+3. Configure environment variables. Update `DATABASE_URL` in `backend/.env` with your Neon PostgreSQL connection string (including `?sslmode=require`), and customize `ADMIN_PASSWORD` if needed.
 
-### 2. Seed Database
-Run the seeder script to initialize the default Admin account, 11 Governing Council leaders, exactly 18 member profiles, initial gallery items, videos, news, and timeline activities:
-```bash
-npm run seed
-```
+### 2. Initialize or Migrate Database
+- **Fresh database**: Run the seeder script to initialize the default Admin account, 11 Governing Council leaders, 18 member profiles, initial gallery items, videos, news, and timeline activities:
+  ```bash
+  npm run seed
+  ```
+- **Existing SQLite database**: If migrating existing data from `backend/database/whr_database.sqlite`, run:
+  ```bash
+  npm run migrate:sqlite
+  ```
 *Note: The default credentials created are:*
 - **Username**: `admin`
 - **Password**: `admin12345`

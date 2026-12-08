@@ -3,7 +3,7 @@ const { sequelize } = require('../config/db');
 
 const Activity = sequelize.define('Activity', {
   title: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     allowNull: false
   },
   description: {
@@ -22,7 +22,7 @@ const Activity = sequelize.define('Activity', {
     defaultValue: DataTypes.NOW
   },
   imageUrl: {
-    type: DataTypes.STRING,
+    type: DataTypes.TEXT,
     defaultValue: ''
   }
 });
